@@ -45,7 +45,7 @@ Code examples are shown at the end of this readme file. For an example of a full
 You can install using `pip` and pointing at this repository:
 
 ```bash
-pip install git+https://github.com/ffont/push2-python
+pip install git+https://github.com/jasonbirchler/push2-python
 ```
 
 This will install Python requirements as well. Note however that `push2-python` requires [pyusb](https://github.com/pyusb/pyusb) which is based in [libusb](https://libusb.info/). You'll most probably need to manually install `libusb` for your operative system if `pip` does not do it for you.

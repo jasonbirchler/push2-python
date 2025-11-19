@@ -1,0 +1,8 @@
+numpy
+pyusb 
+python-rtmidi
+mido
+flask
+flask-socketio
+eventlet
+pillow
