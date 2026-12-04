@@ -565,7 +565,9 @@
                     // Because of the way in which the simulator server is set up, there might be problems when emiting WS messages from multiple
                     // threads. To workaround this issues, there are some messages which are not sent directly to the browser but stored in a queue
                     // in the server which is periodically consumed from the browser every 100ms using this setInterval function.
-                    socket.emit('getPendingMessages');
+                    // Use a volatile emit so polls are dropped instead of buffered while disconnected, which would
+                    // otherwise be flushed as one huge POST that engineio rejects.
+                    socket.volatile.emit('getPendingMessages');
                 }, 100);
 
             });

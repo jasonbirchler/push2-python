@@ -1,6 +1,7 @@
 import push2_python
 from flask import Flask, render_template
 from flask_socketio import SocketIO, emit
+from engineio.payload import Payload
 from threading import Thread
 import threading
 import mido
@@ -13,8 +14,13 @@ import queue
 import logging
 import mido
 
+# The browser polls getPendingMessages every 100ms and can flush a large
+# backlog in a single polling POST. engineio rejects payloads over 16 packets
+# by default; raise the limit for this local-only simulator.
+Payload.max_decode_packets = 1000
+
 app = Flask(__name__)
-sim_app = SocketIO(app)
+sim_app = SocketIO(app, async_mode="threading")
 
 app_thread_id = None
 
