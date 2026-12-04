@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "push2-python"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python library for interfacing with Ableton Push 2"
 readme = "README.md"
 license = {file = "LICENSE"}
